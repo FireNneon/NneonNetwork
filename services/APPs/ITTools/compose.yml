@@ -20,6 +20,8 @@ services:
       #interval: 30s
       #timeout: 5s
       #retries: 3
+    labels:
+      com.getarcaneapp.arcane.updater.strategy: tag
 networks:
   frontend:
     external: true
