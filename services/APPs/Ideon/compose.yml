@@ -31,6 +31,8 @@ services:
       timeout: 5s
       retries: 5
       start_period: 10s
+    labels:
+      com.getarcaneapp.arcane.updater.strategy: tag
 
   ideon-db:
     user: "${PUID}:${PGID}"
@@ -59,3 +61,6 @@ services:
       interval: 2s
       timeout: 5s
       retries: 5
+    labels:
+      - com.getarcaneapp.arcane.updater=false
+      - com.getarcaneapp.arcane.update-check=false
