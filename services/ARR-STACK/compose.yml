@@ -1,3 +1,8 @@
+x-arcane:
+  updater:
+    strategy: tag
+    tag-pattern: '^(?P<version>\d+\.\d+(?:\.\d+)?)ubu\d+-ls\d+$'
+
 services:
   prowlarr:
     image: lscr.io/linuxserver/prowlarr:${prowlarr_version}
@@ -24,7 +29,6 @@ services:
     network_mode: "service:gluetun"
     depends_on:
       - gluetun
-
   sonarr:
     image: lscr.io/linuxserver/sonarr:${sonarr_version}
     container_name: sonarr
