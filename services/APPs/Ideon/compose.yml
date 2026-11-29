@@ -33,7 +33,6 @@ services:
       start_period: 10s
     labels:
        com.getarcaneapp.arcane.updater.strategy:tag
-       com.getarcaneapp.arcane.updater=false
 
   ideon-db:
     user: "${PUID}:${PGID}"
