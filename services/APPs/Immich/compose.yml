@@ -61,6 +61,7 @@ services:
       disable: false
     labels:
       - com.getarcaneapp.arcane.updater=false
+      - com.getarcaneapp.arcane.updater=false
       - com.getarcaneapp.arcane.update-check=false
 
   redis:
@@ -85,6 +86,7 @@ services:
     healthcheck:
       test: redis-cli ping || exit 1
     labels:
+      - com.getarcaneapp.arcane.updater=false
       - com.getarcaneapp.arcane.updater=false
       - com.getarcaneapp.arcane.update-check=false
 
@@ -120,6 +122,7 @@ services:
     healthcheck:
       disable: false
     labels:
+      - com.getarcaneapp.arcane.updater=false
       - com.getarcaneapp.arcane.updater=false
       - com.getarcaneapp.arcane.update-check=false
 

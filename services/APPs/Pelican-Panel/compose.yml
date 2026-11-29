@@ -53,8 +53,9 @@ services:
       #- SETUID
       #- SETGID
     labels:
-       com.getarcaneapp.arcane.updater: false
-       com.getarcaneapp.arcane.update-check: false
+      - com.getarcaneapp.arcane.updater=false
+      - com.getarcaneapp.arcane.updater=false
+      - com.getarcaneapp.arcane.update-check=false
   postgres:
     user: "${PUID}:${PGID}"
     image: postgres:17-alpine
@@ -78,8 +79,9 @@ services:
       #- CHOWN
       #- DAC_OVERRIDE
     labels:
-       com.getarcaneapp.arcane.updater: false
-       com.getarcaneapp.arcane.update-check: false
+      - com.getarcaneapp.arcane.updater=false
+      - com.getarcaneapp.arcane.updater=false
+      - com.getarcaneapp.arcane.update-check=false
 networks:
   frontend:
     external: true
