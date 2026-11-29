@@ -62,5 +62,5 @@ services:
       timeout: 5s
       retries: 5
     labels:
-       com.getarcaneapp.arcane.updater: false
-       com.getarcaneapp.arcane.update-check: false
+      - com.getarcaneapp.arcane.updater=false
+      - com.getarcaneapp.arcane.update-check=false

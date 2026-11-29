@@ -28,7 +28,7 @@ services:
     networks:
       - frontend
     labels:
-      com.getarcaneapp.arcane.updater.strategy: auto
+      com.getarcaneapp.arcane.updater.strategy: tag
 networks:
   frontend:
     external: true

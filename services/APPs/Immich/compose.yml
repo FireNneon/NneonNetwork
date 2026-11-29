@@ -120,8 +120,8 @@ services:
     healthcheck:
       disable: false
     labels:
-       com.getarcaneapp.arcane.updater: false
-       com.getarcaneapp.arcane.update-check: false
+      - com.getarcaneapp.arcane.updater=false
+      - com.getarcaneapp.arcane.update-check=false
 
 volumes:
   model-cache:
