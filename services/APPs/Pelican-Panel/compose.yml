@@ -34,8 +34,7 @@ services:
       #- DAC_OVERRIDE
       #- NET_BIND_SERVICE
     labels:
-       com.getarcaneapp.arcane.updater=false
-       com.getarcaneapp.arcane.update-check=false
+      com.getarcaneapp.arcane.updater.strategy: tag
   redis:
     user: "${PUID}:${PGID}"
     image: redis:alpine
@@ -54,8 +53,8 @@ services:
       #- SETUID
       #- SETGID
     labels:
-       com.getarcaneapp.arcane.updater=false
-       com.getarcaneapp.arcane.update-check=false
+       com.getarcaneapp.arcane.updater: false
+       com.getarcaneapp.arcane.update-check: false
   postgres:
     user: "${PUID}:${PGID}"
     image: postgres:17-alpine
@@ -79,8 +78,8 @@ services:
       #- CHOWN
       #- DAC_OVERRIDE
     labels:
-       com.getarcaneapp.arcane.updater=false
-       com.getarcaneapp.arcane.update-check=false
+       com.getarcaneapp.arcane.updater: false
+       com.getarcaneapp.arcane.update-check: false
 networks:
   frontend:
     external: true

@@ -60,8 +60,8 @@ services:
     healthcheck:
       disable: false
     labels:
-       com.getarcaneapp.arcane.updater=false
-       com.getarcaneapp.arcane.update-check=false
+      - com.getarcaneapp.arcane.updater=false
+      - com.getarcaneapp.arcane.update-check=false
 
   redis:
     container_name: immich_redis
@@ -85,8 +85,8 @@ services:
     healthcheck:
       test: redis-cli ping || exit 1
     labels:
-       com.getarcaneapp.arcane.updater=false
-       com.getarcaneapp.arcane.update-check=false
+      - com.getarcaneapp.arcane.updater=false
+      - com.getarcaneapp.arcane.update-check=false
 
   database:
     #tmpfs: # This line was added to try and solve a log output error. -Nneon
@@ -120,8 +120,8 @@ services:
     healthcheck:
       disable: false
     labels:
-       com.getarcaneapp.arcane.updater=false
-       com.getarcaneapp.arcane.update-check=false
+       com.getarcaneapp.arcane.updater: false
+       com.getarcaneapp.arcane.update-check: false
 
 volumes:
   model-cache:
