@@ -1,7 +1,6 @@
 x-arcane:
   updater:
     strategy: tag
-    tag-pattern: '^(?P<version>\d+\.\d+(?:\.\d+)?)ubu\d+-ls\d+$'
 
 services:
   prowlarr:
@@ -28,7 +27,9 @@ services:
       #- internal_ARR
     network_mode: "service:gluetun"
     depends_on:
-      - gluetun
+      gluetun:
+        condition: service_healthy
+        restart: true
   sonarr:
     image: lscr.io/linuxserver/sonarr:${sonarr_version}
     container_name: sonarr
@@ -57,7 +58,9 @@ services:
     #  - frontend
     network_mode: "service:gluetun"
     depends_on:
-      - gluetun
+      gluetun:
+        condition: service_healthy
+        restart: true
   radarr:
     image: lscr.io/linuxserver/radarr:${radarr_version}
     container_name: radarr
@@ -83,7 +86,9 @@ services:
       #- internal_ARR
     network_mode: "service:gluetun"
     depends_on:
-      - gluetun
+      gluetun:
+        condition: service_healthy
+        restart: true
   flaresolverr:
     # DockerHub mirror flaresolverr/flaresolverr:latest
     image: ghcr.io/flaresolverr/flaresolverr:${flaresolverr_version}
@@ -109,7 +114,9 @@ services:
       #- internal_ARR
     network_mode: "service:gluetun"
     depends_on:
-      - gluetun
+      gluetun:
+        condition: service_healthy
+        restart: true
   seerr:
     image: ghcr.io/seerr-team/seerr:${seerr_version}
     init: true
@@ -175,7 +182,9 @@ services:
     #  - frontend
     network_mode: "service:gluetun"
     depends_on:
-      - gluetun
+      gluetun:
+        condition: service_healthy
+        restart: true
     security_opt:
       - no-new-privileges:true
     cap_drop:
@@ -232,7 +241,9 @@ services:
     #  - frontend
     network_mode: "service:gluetun"
     depends_on:
-      - gluetun
+      gluetun:
+        condition: service_healthy
+        restart: true
     security_opt:
       - no-new-privileges:true
     cap_drop:
@@ -262,7 +273,9 @@ services:
     #  - frontend
     network_mode: "service:gluetun"
     depends_on:
-      - gluetun
+      gluetun:
+        condition: service_healthy
+        restart: true
     security_opt:
       - no-new-privileges:true
     cap_drop:
@@ -285,7 +298,9 @@ services:
       - /mnt/jellyfin-media:/data
     network_mode: "service:gluetun"
     depends_on:
-      - gluetun
+      gluetun:
+        condition: service_healthy
+        restart: true
     stop_grace_period: "10s" #optional
     restart: unless-stopped
     security_opt:
@@ -299,6 +314,7 @@ services:
   gluetun:
     image: qmcgaw/gluetun:${gluetun_version}
     container_name: gluetun
+    restart: unless-stopped
     # line above must be uncommented to allow external containers to connect.
     # See https://github.com/qdm12/gluetun-wiki/blob/main/setup/connect-a-container-to-gluetun.md#external-container-to-gluetun
     devices:
