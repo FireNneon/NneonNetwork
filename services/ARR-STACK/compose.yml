@@ -294,7 +294,7 @@ services:
       - WEBUI_PORT=8080
       #- TORRENTING_PORT=7881
     volumes:
-      - ./:/config
+      - ./qBittorrent:/config
       - /mnt/jellyfin-media:/data
     network_mode: "service:gluetun"
     depends_on:
