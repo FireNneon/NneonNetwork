@@ -17,6 +17,7 @@ services:
     volumes:
       - ./pelican-data:/pelican-data
       - ./pelican-logs:/var/www/html/storage/logs
+      - /opt//pelican-data:/plugins:/var/www/html/plugins
     environment:
       XDG_DATA_HOME: /pelican-data
       APP_URL: "${APP_URL}"
@@ -24,14 +25,15 @@ services:
       BEHIND_PROXY: "true"
       SKIP_CADDY: true
       DB_CONNECTION: "pgsql"
-      DB_HOST: "postgres"
+      DB_HOST: "pelican-postgres"
       DB_PORT: "5432"
       DB_DATABASE: "${POSTGRES_DB}"
       DB_USERNAME: "${POSTGRES_USER}"
       DB_PASSWORD: "${POSTGRES_PASS}"
-      CACHE_STORE: "pelican-redis"
-      SESSION_DRIVER: "pelican-redis"
-      QUEUE_CONNECTION: "pelican-redis"
+      CACHE_STORE: "redis"
+      SESSION_DRIVER: "database"
+      QUEUE_CONNECTION: "database"
+      CACHE_STORE: "redis"
       REDIS_HOST: "pelican-redis"
       REDIS_PASSWORD: "${Redis_pass}"
       #APP_INSTALLED: "false"
