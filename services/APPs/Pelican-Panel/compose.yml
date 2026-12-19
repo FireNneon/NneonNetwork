@@ -33,7 +33,6 @@ services:
       CACHE_STORE: "redis"
       SESSION_DRIVER: "database"
       QUEUE_CONNECTION: "database"
-      CACHE_STORE: "redis"
       REDIS_HOST: "pelican-redis"
       REDIS_PASSWORD: "${Redis_pass}"
       #APP_INSTALLED: "false"
