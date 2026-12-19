@@ -87,11 +87,11 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
-    #cap_add:
-      #- SETUID
-      #- SETGID
-      #- CHOWN
-      #- DAC_OVERRIDE
+    cap_add:
+      - SETUID
+      - SETGID
+      - CHOWN
+      - DAC_OVERRIDE
     labels:
       - com.getarcaneapp.arcane.updater=false
       - com.getarcaneapp.arcane.updater=false
